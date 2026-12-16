@@ -1,0 +1,169 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: #111111;
+  color: #f0f0f0;
+  padding: 16px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #d32f2f;
+}
+
+h1 {
+  font-size: 1.3rem;
+}
+
+#btn-reiniciar {
+  background-color: #2c2c2c;
+  color: #fff;
+  border: 1px solid #444;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+#form-agregar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+#input-producto {
+  flex: 1;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background-color: #1e1e1e;
+  color: #fff;
+  font-size: 1rem;
+}
+
+#form-agregar button {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  width: 50px;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#lista-productos {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-producto {
+  background-color: #1e1e1e;
+  padding: 12px 14px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 4px solid #444;
+}
+
+.item-producto.ok {
+  border-left-color: #2e7d32;
+  opacity: 0.7;
+}
+
+.item-producto.falta {
+  border-left-color: #d32f2f;
+  background-color: #2a1515;
+}
+
+.nombre-producto {
+  font-size: 1.05rem;
+  flex: 1;
+  padding-right: 10px;
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-estado {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #2c2c2c;
+  color: #aaa;
+}
+
+.btn-ok.activo {
+  background-color: #2e7d32;
+  color: white;
+}
+
+.btn-falta.activo {
+  background-color: #d32f2f;
+  color: white;
+}
+
+.btn-borrar {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 1.1rem;
+  padding: 0 6px;
+  cursor: pointer;
+}
+
+#panel-faltantes {
+  margin-top: 30px;
+  padding: 16px;
+  background-color: #1a1a1a;
+  border: 1px solid #d32f2f;
+  border-radius: 12px;
+}
+
+#panel-faltantes.oculto {
+  display: none;
+}
+
+#panel-faltantes h2 {
+  font-size: 1.1rem;
+  color: #ff5252;
+  margin-bottom: 12px;
+}
+
+#lista-faltantes {
+  margin-left: 20px;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+#btn-copiar {
+  width: 100%;
+  padding: 12px;
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}

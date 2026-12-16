@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#111111">
+  <title>Control Vitrinas</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Control de Vitrinas</h1>
+    <button id="btn-reiniciar" title="Limpiar marcas para un nuevo día">Nuevo Día</button>
+  </header>
+
+  <main>
+    <form id="form-agregar">
+      <input type="text" id="input-producto" placeholder="Nombre del producto en vitrina..." required autocomplete="off">
+      <button type="submit">+</button>
+    </form>
+
+    <ul id="lista-productos"></ul>
+
+    <section id="panel-faltantes" class="oculto">
+      <h2>⚠️ Faltantes en Vitrina (<span id="contador-faltantes">0</span>)</h2>
+      <ul id="lista-faltantes"></ul>
+      <button id="btn-copiar">Copiar lista para bodega</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
