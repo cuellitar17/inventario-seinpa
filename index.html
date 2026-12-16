@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#111111">
-  <title>Control Vitrinas</title>
+  <meta name="theme-color" content="#0039a6">
+  <title>Control de Inventario</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" type="image/png" href="icon.png">
@@ -12,29 +12,38 @@
 </head>
 <body>
 
-  <!-- PANTALLA 1: CHEQUEO DE VITRINAS -->
+  <!-- PANTALLA 1: CHEQUEO DE PRODUCTOS -->
   <div id="vista-revision">
     <header>
       <div>
-        <h1>Control de Vitrinas</h1>
-        <span id="badge-rondas" class="badge">Revisiones hoy: 0</span>
+        <h1>Control de Inventario</h1>
+        <div class="badges-fila">
+          <span id="badge-rondas" class="badge">Revisiones hoy: 0</span>
+          <span id="badge-total" class="badge badge-verde">0 productos</span>
+        </div>
       </div>
+      <button id="btn-solo-pendientes" class="btn-filtro-pendientes">👁 Pendientes</button>
     </header>
 
     <main>
       <!-- Agregar nuevo producto -->
       <form id="form-agregar">
-        <input type="text" id="input-producto" placeholder="Agregar nuevo producto..." required autocomplete="off">
+        <input type="text" id="input-producto" placeholder="Agregar nuevo producto o ref..." required autocomplete="off">
         <button type="submit">+</button>
       </form>
 
       <!-- Buscador de productos -->
       <div class="buscador-box">
-        <input type="text" id="input-buscar" placeholder="🔍 Buscar producto en la lista..." autocomplete="off">
+        <input type="text" id="input-buscar" placeholder="🔍 Buscar por nombre o referencia..." autocomplete="off">
         <button type="button" id="btn-limpiar-busqueda" class="oculto">✕</button>
       </div>
 
+      <p id="info-resultados" class="info-resultados"></p>
       <ul id="lista-productos"></ul>
+
+      <button id="btn-cargar-mas" class="btn-secundario full-width oculto" style="margin-top: 12px;">
+        Mostrar más productos...
+      </button>
     </main>
 
     <footer class="barra-inferior">
@@ -45,14 +54,14 @@
   <!-- PANTALLA 2: RESUMEN DE FALTANTES Y CIERRE DE DÍA -->
   <div id="vista-resumen" class="oculto">
     <header>
-      <h1>Resumen de Vitrina</h1>
+      <h1>Resumen de Faltantes</h1>
       <button id="btn-volver" class="btn-secundario">← Volver</button>
     </header>
 
     <main>
       <div class="tarjeta-resumen">
         <h2>⚠️ Faltantes para pedir (<span id="contador-faltantes">0</span>)</h2>
-        <p id="mensaje-todo-ok" class="oculto">¡Todo completo en vitrina! No falta nada.</p>
+        <p id="mensaje-todo-ok" class="oculto">¡Todo completo! No falta ningún producto.</p>
         <ul id="lista-faltantes"></ul>
         <button id="btn-copiar" class="btn-secundario full-width">📋 Copiar lista para WhatsApp</button>
       </div>
@@ -74,6 +83,8 @@
     </div>
   </div>
 
+   <script src="productos.js"></script>
   <script src="script.js"></script>
+  
 </body>
 </html>
