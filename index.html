@@ -6,28 +6,73 @@
   <meta name="theme-color" content="#111111">
   <title>Control Vitrinas</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Control de Vitrinas</h1>
-    <button id="btn-reiniciar" title="Limpiar marcas para un nuevo día">Nuevo Día</button>
-  </header>
 
-  <main>
-    <form id="form-agregar">
-      <input type="text" id="input-producto" placeholder="Nombre del producto en vitrina..." required autocomplete="off">
-      <button type="submit">+</button>
-    </form>
+  <!-- PANTALLA 1: CHEQUEO DE VITRINAS -->
+  <div id="vista-revision">
+    <header>
+      <div>
+        <h1>Control de Vitrinas</h1>
+        <span id="badge-rondas" class="badge">Revisiones hoy: 0</span>
+      </div>
+    </header>
 
-    <ul id="lista-productos"></ul>
+    <main>
+      <!-- Agregar nuevo producto -->
+      <form id="form-agregar">
+        <input type="text" id="input-producto" placeholder="Agregar nuevo producto..." required autocomplete="off">
+        <button type="submit">+</button>
+      </form>
 
-    <section id="panel-faltantes" class="oculto">
-      <h2>⚠️ Faltantes en Vitrina (<span id="contador-faltantes">0</span>)</h2>
-      <ul id="lista-faltantes"></ul>
-      <button id="btn-copiar">Copiar lista para bodega</button>
-    </section>
-  </main>
+      <!-- Buscador de productos -->
+      <div class="buscador-box">
+        <input type="text" id="input-buscar" placeholder="🔍 Buscar producto en la lista..." autocomplete="off">
+        <button type="button" id="btn-limpiar-busqueda" class="oculto">✕</button>
+      </div>
+
+      <ul id="lista-productos"></ul>
+    </main>
+
+    <footer class="barra-inferior">
+      <button id="btn-finalizar-revision" class="btn-principal">Revisión Finalizada ➔</button>
+    </footer>
+  </div>
+
+  <!-- PANTALLA 2: RESUMEN DE FALTANTES Y CIERRE DE DÍA -->
+  <div id="vista-resumen" class="oculto">
+    <header>
+      <h1>Resumen de Vitrina</h1>
+      <button id="btn-volver" class="btn-secundario">← Volver</button>
+    </header>
+
+    <main>
+      <div class="tarjeta-resumen">
+        <h2>⚠️ Faltantes para pedir (<span id="contador-faltantes">0</span>)</h2>
+        <p id="mensaje-todo-ok" class="oculto">¡Todo completo en vitrina! No falta nada.</p>
+        <ul id="lista-faltantes"></ul>
+        <button id="btn-copiar" class="btn-secundario full-width">📋 Copiar lista para WhatsApp</button>
+      </div>
+
+      <div class="acciones-cierre">
+        <button id="btn-otra-revision" class="btn-azul full-width">🔄 Hacer otra revisión hoy</button>
+        <button id="btn-finalizar-dia" class="btn-peligro full-width">✅ Finalizar conteo del día</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- CARTEL DE DÍA TERMINADO -->
+  <div id="modal-dia-terminado" class="modal oculto">
+    <div class="modal-contenido">
+      <div class="icono-exito">🎉</div>
+      <h2>¡Día Terminado!</h2>
+      <p>El conteo de hoy quedó cerrado y la lista ya está limpia y lista para mañana.</p>
+      <button id="btn-cerrar-modal" class="btn-principal full-width">Listo</button>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

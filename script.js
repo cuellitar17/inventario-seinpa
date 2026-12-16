@@ -1,26 +1,48 @@
+// Elementos Pantalla 1
+const vistaRevision = document.getElementById('vista-revision');
 const form = document.getElementById('form-agregar');
-const input = document.getElementById('input-producto');
+const inputProducto = document.getElementById('input-producto');
+const inputBuscar = document.getElementById('input-buscar');
+const btnLimpiarBusqueda = document.getElementById('btn-limpiar-busqueda');
 const listaUI = document.getElementById('lista-productos');
-const panelFaltantes = document.getElementById('panel-faltantes');
+const badgeRondas = document.getElementById('badge-rondas');
+const btnFinalizarRevision = document.getElementById('btn-finalizar-revision');
+
+// Elementos Pantalla 2
+const vistaResumen = document.getElementById('vista-resumen');
+const btnVolver = document.getElementById('btn-volver');
 const listaFaltantesUI = document.getElementById('lista-faltantes');
 const contadorFaltantes = document.getElementById('contador-faltantes');
-const btnReiniciar = document.getElementById('btn-reiniciar');
+const mensajeTodoOk = document.getElementById('mensaje-todo-ok');
 const btnCopiar = document.getElementById('btn-copiar');
+const btnOtraRevision = document.getElementById('btn-otra-revision');
+const btnFinalizarDia = document.getElementById('btn-finalizar-dia');
 
-// Cargar datos guardados en el celular
+// Modal Día Terminado
+const modalDiaTerminado = document.getElementById('modal-dia-terminado');
+const btnCerrarModal = document.getElementById('btn-cerrar-modal');
+
+// Datos guardados en el celular
 let productos = JSON.parse(localStorage.getItem('inventario_vitrinas')) || [];
+let rondasHoy = parseInt(localStorage.getItem('rondas_vitrinas')) || 0;
+let filtroBusqueda = '';
 
 function guardarYRenderizar() {
   localStorage.setItem('inventario_vitrinas', JSON.stringify(productos));
-  renderizar();
+  localStorage.setItem('rondas_vitrinas', rondasHoy.toString());
+  badgeRondas.textContent = `Revisiones hoy: ${rondasHoy}`;
+  renderizarLista();
 }
 
-function renderizar() {
+function renderizarLista() {
   listaUI.innerHTML = '';
-  listaFaltantesUI.innerHTML = '';
-  let faltantes = [];
 
   productos.forEach((prod, index) => {
+    // Filtrar por el buscador si hay texto escrito
+    if (filtroBusqueda && !prod.nombre.toLowerCase().includes(filtroBusqueda)) {
+      return;
+    }
+
     const li = document.createElement('li');
     li.className = `item-producto ${prod.estado}`;
 
@@ -33,38 +55,39 @@ function renderizar() {
       </div>
     `;
     listaUI.appendChild(li);
-
-    if (prod.estado === 'falta') {
-      faltantes.push(prod.nombre);
-    }
   });
-
-  // Mostrar resumen si hay faltantes
-  if (faltantes.length > 0) {
-    panelFaltantes.classList.remove('oculto');
-    contadorFaltantes.textContent = faltantes.length;
-    faltantes.forEach(nombre => {
-      const li = document.createElement('li');
-      li.textContent = nombre;
-      listaFaltantesUI.appendChild(li);
-    });
-  } else {
-    panelFaltantes.classList.add('oculto');
-  }
 }
 
+// Buscador en tiempo real
+inputBuscar.addEventListener('input', (e) => {
+  filtroBusqueda = e.target.value.trim().toLowerCase();
+  if (filtroBusqueda) {
+    btnLimpiarBusqueda.classList.remove('oculto');
+  } else {
+    btnLimpiarBusqueda.classList.add('oculto');
+  }
+  renderizarLista();
+});
+
+btnLimpiarBusqueda.addEventListener('click', () => {
+  inputBuscar.value = '';
+  filtroBusqueda = '';
+  btnLimpiarBusqueda.classList.add('oculto');
+  renderizarLista();
+});
+
+// Agregar producto
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  const nombre = input.value.trim();
+  const nombre = inputProducto.value.trim();
   if (!nombre) return;
 
   productos.push({ nombre: nombre, estado: 'pendiente' });
-  input.value = '';
+  inputProducto.value = '';
   guardarYRenderizar();
 });
 
 window.cambiarEstado = (index, nuevoEstado) => {
-  // Si toca el mismo botón, lo devuelve a pendiente
   if (productos[index].estado === nuevoEstado) {
     productos[index].estado = 'pendiente';
   } else {
@@ -74,27 +97,78 @@ window.cambiarEstado = (index, nuevoEstado) => {
 };
 
 window.eliminarProducto = (index) => {
-  if (confirm('¿Borrar este producto de la lista fija?')) {
+  if (confirm('¿Eliminar este producto permanentemente de la lista?')) {
     productos.splice(index, 1);
     guardarYRenderizar();
   }
 };
 
-// Limpia los chulos y equis para el chequeo del día siguiente sin borrar los productos
-btnReiniciar.addEventListener('click', () => {
-  if (confirm('¿Limpiar las marcas para empezar el chequeo de hoy?')) {
-    productos = productos.map(p => ({ ...p, estado: 'pendiente' }));
-    guardarYRenderizar();
+// Ir a Pantalla 2: Revisión Finalizada
+btnFinalizarRevision.addEventListener('click', () => {
+  rondasHoy += 1;
+  guardarYRenderizar();
+
+  const faltantes = productos.filter(p => p.estado === 'falta');
+  contadorFaltantes.textContent = faltantes.length;
+  listaFaltantesUI.innerHTML = '';
+
+  if (faltantes.length === 0) {
+    mensajeTodoOk.classList.remove('oculto');
+    btnCopiar.classList.add('oculto');
+  } else {
+    mensajeTodoOk.classList.add('oculto');
+    btnCopiar.classList.remove('oculto');
+    faltantes.forEach(prod => {
+      const li = document.createElement('li');
+      li.textContent = prod.nombre;
+      listaFaltantesUI.appendChild(li);
+    });
   }
+
+  vistaRevision.classList.add('oculto');
+  vistaResumen.classList.remove('oculto');
+  window.scrollTo(0, 0);
 });
 
-// Copia los faltantes para mandarlos por WhatsApp a bodega
+// Volver a corregir algo en la misma revisión
+btnVolver.addEventListener('click', () => {
+  if (rondasHoy > 0) rondasHoy -= 1;
+  guardarYRenderizar();
+  vistaResumen.classList.add('oculto');
+  vistaRevision.classList.remove('oculto');
+});
+
+// Hacer otra revisión en el mismo día (mantiene lo que ya estaba marcado o permite seguir)
+btnOtraRevision.addEventListener('click', () => {
+  vistaResumen.classList.add('oculto');
+  vistaRevision.classList.remove('oculto');
+  window.scrollTo(0, 0);
+});
+
+// Copiar faltantes para WhatsApp
 btnCopiar.addEventListener('click', () => {
   const faltantes = productos.filter(p => p.estado === 'falta').map(p => `- ${p.nombre}`);
-  const texto = `📋 *Faltantes en Vitrina:*\n${faltantes.join('\n')}`;
+  const texto = `📋 *Faltantes en Vitrina (Revisión #${rondasHoy}):*\n${faltantes.join('\n')}`;
   navigator.clipboard.writeText(texto).then(() => {
     alert('¡Lista copiada! Ya la puedes pegar en WhatsApp.');
   });
 });
 
-renderizar();
+// Finalizar conteo del día (limpia chulos/equis, reinicia rondas y deja listo para mañana)
+btnFinalizarDia.addEventListener('click', () => {
+  if (confirm('¿Cerrar el conteo de hoy y dejar la lista limpia para mañana?')) {
+    productos = productos.map(p => ({ ...p, estado: 'pendiente' }));
+    rondasHoy = 0;
+    guardarYRenderizar();
+
+    vistaResumen.classList.add('oculto');
+    vistaRevision.classList.remove('oculto');
+    modalDiaTerminado.classList.remove('oculto');
+  }
+});
+
+btnCerrarModal.addEventListener('click', () => {
+  modalDiaTerminado.classList.add('oculto');
+});
+
+guardarYRenderizar();
