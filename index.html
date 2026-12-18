@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0039a6">
-  <title>Control de Inventario</title>
+  <title>Check List Diario - Seinpa</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" type="image/png" href="icon.png">
@@ -12,38 +12,41 @@
 </head>
 <body>
 
-  <!-- PANTALLA 1: CHEQUEO DE PRODUCTOS -->
+  <!-- PANTALLA 1: CHECK LIST DIARIO -->
   <div id="vista-revision">
     <header>
       <div>
-        <h1>Control de Inventario</h1>
+        <h1>Check List Diario</h1>
         <div class="badges-fila">
           <span id="badge-rondas" class="badge">Revisiones hoy: 0</span>
-          <span id="badge-total" class="badge badge-verde">0 productos</span>
+          <span id="badge-total" class="badge verde-badge">119 zonas</span>
         </div>
       </div>
       <button id="btn-solo-pendientes" class="btn-filtro-pendientes">👁 Pendientes</button>
     </header>
 
     <main>
-      <!-- Agregar nuevo producto -->
+      <!-- Agregar nuevo producto y responsable -->
       <form id="form-agregar">
-        <input type="text" id="input-producto" placeholder="Agregar nuevo producto o ref..." required autocomplete="off">
+        <input type="text" id="input-responsable" placeholder="Responsable..." required autocomplete="off">
+        <input type="text" id="input-producto" placeholder="Producto / Zona..." required autocomplete="off">
         <button type="submit">+</button>
       </form>
 
-      <!-- Buscador de productos -->
+      <!-- Buscador -->
       <div class="buscador-box">
-        <input type="text" id="input-buscar" placeholder="🔍 Buscar por nombre o referencia..." autocomplete="off">
+        <input type="text" id="input-buscar" placeholder="🔍 Buscar por responsable o producto..." autocomplete="off">
         <button type="button" id="btn-limpiar-busqueda" class="oculto">✕</button>
       </div>
 
-      <p id="info-resultados" class="info-resultados"></p>
-      <ul id="lista-productos"></ul>
+      <!-- ENCABEZADO DE TABLA: RESPONSABLE | PRODUCTO / ZONA -->
+      <div class="cabecera-tabla">
+        <span class="col-resp">RESPONSABLE</span>
+        <span class="col-prod">PRODUCTO / ZONA</span>
+        <span class="col-acc">CONTROL</span>
+      </div>
 
-      <button id="btn-cargar-mas" class="btn-secundario full-width oculto" style="margin-top: 12px;">
-        Mostrar más productos...
-      </button>
+      <ul id="lista-productos"></ul>
     </main>
 
     <footer class="barra-inferior">
@@ -51,19 +54,19 @@
     </footer>
   </div>
 
-  <!-- PANTALLA 2: RESUMEN DE FALTANTES Y CIERRE DE DÍA -->
+  <!-- PANTALLA 2: RESUMEN DE NOVEDADES / FALTANTES -->
   <div id="vista-resumen" class="oculto">
     <header>
-      <h1>Resumen de Faltantes</h1>
+      <h1>Resumen de Revisión</h1>
       <button id="btn-volver" class="btn-secundario">← Volver</button>
     </header>
 
     <main>
       <div class="tarjeta-resumen">
-        <h2>⚠️ Faltantes para pedir (<span id="contador-faltantes">0</span>)</h2>
-        <p id="mensaje-todo-ok" class="oculto">¡Todo completo! No falta ningún producto.</p>
+        <h2>⚠️ Novedades / Faltantes (<span id="contador-faltantes">0</span>)</h2>
+        <p id="mensaje-todo-ok" class="oculto">¡Todo completo y organizado! Sin novedades.</p>
         <ul id="lista-faltantes"></ul>
-        <button id="btn-copiar" class="btn-secundario full-width">📋 Copiar lista para WhatsApp</button>
+        <button id="btn-copiar" class="btn-secundario full-width">📋 Copiar reporte para WhatsApp</button>
       </div>
 
       <div class="acciones-cierre">
@@ -73,18 +76,17 @@
     </main>
   </div>
 
-  <!-- CARTEL DE DÍA TERMINADO -->
+  <!-- MODAL DÍA TERMINADO -->
   <div id="modal-dia-terminado" class="modal oculto">
     <div class="modal-contenido">
       <div class="icono-exito">🎉</div>
       <h2>¡Día Terminado!</h2>
-      <p>El conteo de hoy quedó cerrado y la lista ya está limpia y lista para mañana.</p>
+      <p>El check list de hoy quedó cerrado y la lista ya está limpia para mañana.</p>
       <button id="btn-cerrar-modal" class="btn-principal full-width">Listo</button>
     </div>
   </div>
 
-   <script src="productos.js"></script>
+  <script src="productos.js"></script>
   <script src="script.js"></script>
-  
 </body>
 </html>
